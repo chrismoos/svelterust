@@ -1,0 +1,19 @@
+# A separate workspace, so the main one does not need the benchmark web builds.
+[workspace]
+members = ["kit", "native"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+svelterust = { path = "../crates/svelterust" }
+svelterust-build = { path = "../crates/svelterust-build" }
+serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1.54", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+ts-rs = { version = "12.0.1", features = ["serde-json-impl", "no-serde-warnings"] }
+
+[patch.crates-io]
+rquickjs-sys = { path = "../vendor/rquickjs-sys" }

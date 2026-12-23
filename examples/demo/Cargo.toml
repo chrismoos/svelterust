@@ -1,0 +1,24 @@
+[package]
+name = "svelterust-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+svelterust = { workspace = true, features = ["quickjs"] }
+tokio.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[build-dependencies]
+svelterust-build.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+sha2.workspace = true
+http-body-util.workspace = true
+tower.workspace = true
+tokio-tungstenite.workspace = true
+futures.workspace = true
+serde_json.workspace = true

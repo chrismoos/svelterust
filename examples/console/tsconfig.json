@@ -1,0 +1,7 @@
+{
+	"extends": "./.svelterust/tsconfig.json",
+	"compilerOptions": {
+		"strict": true,
+		"types": ["node"]
+	}
+}

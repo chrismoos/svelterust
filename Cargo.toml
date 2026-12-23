@@ -1,0 +1,59 @@
+[workspace]
+members = ["crates/svelterust", "crates/svelterust-build", "examples/demo", "examples/kit", "examples/console"]
+resolver = "3"
+exclude = ["vendor", "bench"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.91"
+repository = "https://github.com/chrismoos/svelterust"
+homepage = "https://github.com/chrismoos/svelterust"
+
+[workspace.dependencies]
+svelterust = { path = "crates/svelterust", version = "0.1.0" }
+svelterust-build = { path = "crates/svelterust-build", version = "0.1.0" }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "http2", "tokio", "query", "form", "json", "multipart", "original-uri", "matched-path", "ws"] }
+base64 = "0.22"
+bytes = "1.12"
+dotenvy = "0.15.7"
+cookie = { version = "0.18.2", features = ["percent-encode"] }
+deno_core = "0.412.0"
+deno_error = "0.7.1"
+deno_web = "0.290.0"
+deno_webidl = "0.259.0"
+form_urlencoded = "1.2"
+url = "2.5"
+futures = "0.3.34"
+getrandom = "0.3"
+http = "1.5"
+http-body = "1.0"
+http-body-util = "0.1.5"
+mime_guess = "2.0.5"
+percent-encoding = "2.3.2"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+regex = "1.13"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rquickjs = { version = "0.11.0", features = ["full-async"] }
+llrt_modules = { version = "0.8.1-beta", default-features = false, features = ["base", "console", "tls-ring", "crypto-ring"] }
+rust-embed = { version = "8.13.0", features = ["include-exclude"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["raw_value"] }
+serde_urlencoded = "0.7.1"
+sha1 = "0.10"
+sha2 = "0.10"
+syn = { version = "2.0.119", features = ["full", "visit"] }
+tempfile = "3.27"
+thiserror = "2.0.21"
+tokio = { version = "1.54", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+tokio-tungstenite = "0.29"
+tower = { version = "0.5.3", features = ["util"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+ts-rs = { version = "12.0.1", features = ["serde-json-impl", "no-serde-warnings"] }
+
+# The vendored copy adds the promise context that `AsyncLocalStorage` needs. See PATCHES.md.
+[patch.crates-io]
+rquickjs-sys = { path = "vendor/rquickjs-sys" }

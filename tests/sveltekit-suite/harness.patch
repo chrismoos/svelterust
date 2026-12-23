@@ -1,0 +1,333 @@
+diff --git a/packages/kit/test/apps/async/playwright.config.js b/packages/kit/test/apps/async/playwright.config.js
+index 26e5ff5..3bfcf72 100644
+--- a/packages/kit/test/apps/async/playwright.config.js
++++ b/packages/kit/test/apps/async/playwright.config.js
+@@ -7,7 +7,9 @@ export default defineConfig({
+ 	webServer: {
+ 		command: process.env.DEV
+ 			? `pnpm dev --port ${port} --strictPort`
+-			: `pnpm build && pnpm preview --port ${port} --strictPort`,
++			: process.env.SVELTERUST
++				? `pnpm build && PORT=${port} node ../../svelterust-serve.mjs`
++				: `pnpm build && pnpm preview --port ${port} --strictPort`,
+ 		port
+ 	}
+ });
+diff --git a/packages/kit/test/apps/async/vite.config.js b/packages/kit/test/apps/async/vite.config.js
+index ea842ed..f14f345 100644
+--- a/packages/kit/test/apps/async/vite.config.js
++++ b/packages/kit/test/apps/async/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ import { defineConfig } from 'vitest/config';
+ 
+ export default defineConfig({
+diff --git a/packages/kit/test/apps/basics/playwright.config.js b/packages/kit/test/apps/basics/playwright.config.js
+index 76587fa..5c6ce6b 100644
+--- a/packages/kit/test/apps/basics/playwright.config.js
++++ b/packages/kit/test/apps/basics/playwright.config.js
+@@ -7,10 +7,13 @@ export default defineConfig({
+ 	webServer: {
+ 		command: process.env.DEV
+ 			? `pnpm dev --port ${port} --strictPort`
+-			: `pnpm build && pnpm preview --port ${port} --strictPort`,
++			: process.env.SVELTERUST
++				? `pnpm build && PORT=${port} node ../../svelterust-serve.mjs`
++				: `pnpm build && pnpm preview --port ${port} --strictPort`,
+ 		port,
+ 		env: {
+ 			PUBLIC_PRERENDERING: 'false',
++			SVELTERUST: process.env.SVELTERUST ?? '',
+ 			ROUTER_RESOLUTION: process.env.ROUTER_RESOLUTION ?? 'client'
+ 		}
+ 	}
+diff --git a/packages/kit/test/apps/basics/vite.config.js b/packages/kit/test/apps/basics/vite.config.js
+index a82fd47..9dbe694 100644
+--- a/packages/kit/test/apps/basics/vite.config.js
++++ b/packages/kit/test/apps/basics/vite.config.js
+@@ -1,6 +1,15 @@
+ import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ import { playwright } from '@vitest/browser-playwright';
+ import { defineConfig } from 'vitest/config';
+ 
+diff --git a/packages/kit/test/apps/embed/vite.config.js b/packages/kit/test/apps/embed/vite.config.js
+index 025ebe0..39f2bc9 100644
+--- a/packages/kit/test/apps/embed/vite.config.js
++++ b/packages/kit/test/apps/embed/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/hash-based-routing/vite.config.js b/packages/kit/test/apps/hash-based-routing/vite.config.js
+index c16195c..42cea2b 100644
+--- a/packages/kit/test/apps/hash-based-routing/vite.config.js
++++ b/packages/kit/test/apps/hash-based-routing/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/no-csr/vite.config.js b/packages/kit/test/apps/no-csr/vite.config.js
+index 160aa59..4bbc0e1 100644
+--- a/packages/kit/test/apps/no-csr/vite.config.js
++++ b/packages/kit/test/apps/no-csr/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/no-ssr/vite.config.js b/packages/kit/test/apps/no-ssr/vite.config.js
+index 69200cd..6970121 100644
+--- a/packages/kit/test/apps/no-ssr/vite.config.js
++++ b/packages/kit/test/apps/no-ssr/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/options-2/vite.config.js b/packages/kit/test/apps/options-2/vite.config.js
+index f7e4a23..060fcf8 100644
+--- a/packages/kit/test/apps/options-2/vite.config.js
++++ b/packages/kit/test/apps/options-2/vite.config.js
+@@ -1,6 +1,15 @@
+ import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/options-3/vite.config.js b/packages/kit/test/apps/options-3/vite.config.js
+index a42f163..9832b6a 100644
+--- a/packages/kit/test/apps/options-3/vite.config.js
++++ b/packages/kit/test/apps/options-3/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/options/playwright.config.js b/packages/kit/test/apps/options/playwright.config.js
+index 0646b29..54a1401 100644
+--- a/packages/kit/test/apps/options/playwright.config.js
++++ b/packages/kit/test/apps/options/playwright.config.js
+@@ -8,7 +8,9 @@ export default defineConfig({
+ 		...config.webServer,
+ 		command: process.env.DEV
+ 			? `pnpm dev --port ${port} --strictPort`
+-			: `pnpm build && pnpm preview --port ${port} --strictPort`,
++			: process.env.SVELTERUST
++				? `pnpm build && PORT=${port} node ../../svelterust-serve.mjs`
++				: `pnpm build && pnpm preview --port ${port} --strictPort`,
+ 		env: {
+ 			ROUTER_RESOLUTION: process.env.ROUTER_RESOLUTION ?? 'client',
+ 			PATHS_ASSETS: process.env.PATHS_ASSETS ?? '',
+diff --git a/packages/kit/test/apps/options/vite.custom.config.js b/packages/kit/test/apps/options/vite.custom.config.js
+index 52121c3..4ad4a7b 100644
+--- a/packages/kit/test/apps/options/vite.custom.config.js
++++ b/packages/kit/test/apps/options/vite.custom.config.js
+@@ -1,6 +1,15 @@
+ import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vitest/config').ViteUserConfig} */
+ const config = {
+diff --git a/packages/kit/test/apps/prerendered-app-error-pages/vite.config.js b/packages/kit/test/apps/prerendered-app-error-pages/vite.config.js
+index 438fa14..dc21453 100644
+--- a/packages/kit/test/apps/prerendered-app-error-pages/vite.config.js
++++ b/packages/kit/test/apps/prerendered-app-error-pages/vite.config.js
+@@ -1,4 +1,14 @@
+-import { sveltekit } from '@sveltejs/kit/vite';
++import process from 'node:process';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ import path from 'node:path';
+ import { defineConfig } from 'vite';
+ 
+diff --git a/packages/kit/test/apps/writes/vite.config.js b/packages/kit/test/apps/writes/vite.config.js
+index 36b3dfd..9e7870d 100644
+--- a/packages/kit/test/apps/writes/vite.config.js
++++ b/packages/kit/test/apps/writes/vite.config.js
+@@ -1,5 +1,15 @@
++import process from 'node:process';
+ import * as path from 'node:path';
+-import { sveltekit } from '@sveltejs/kit/vite';
++import { sveltekit as sveltekit_plugin } from '@sveltejs/kit/vite';
++// Builds with the svelterust adapter when SVELTERUST names a svelterust binary.
++const svelterust_adapter = process.env.SVELTERUST
++	? (await import(/** @type {string} */ (process.env.SVELTERUST_ADAPTER))).default
++	: undefined;
++/** @param {any} [options] */
++const sveltekit = (options = {}) =>
++	sveltekit_plugin(
++		svelterust_adapter ? { ...options, adapter: svelterust_adapter({ out: 'build-rust' }) } : options
++	);
+ 
+ /** @type {import('vite').UserConfig} */
+ const config = {
+diff --git a/packages/kit/test/svelterust-serve.mjs b/packages/kit/test/svelterust-serve.mjs
+new file mode 100644
+index 0000000..99ed437
+--- /dev/null
++++ b/packages/kit/test/svelterust-serve.mjs
+@@ -0,0 +1,23 @@
++// Starts the svelterust binary named by SVELTERUST on the adapter's output, with the
++// environment `vite preview` would give the app.
++import fs from 'node:fs';
++import process from 'node:process';
++import { spawn } from 'node:child_process';
++import { loadEnv } from 'vite';
++
++const config = ['vite.config.js', 'vite.custom.config.js']
++	.filter((f) => fs.existsSync(f))
++	.map((f) => fs.readFileSync(f, 'utf8'))
++	.join('\n');
++const env_dir = /env:\s*{\s*dir:\s*'([^']+)'/.exec(config)?.[1] ?? '.';
++const env = { ...loadEnv('production', env_dir, ''), ...process.env };
++const preview = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts?.preview ?? '';
++// A deployed adapter-node build needs its public origin, which the binary derives itself.
++if (process.env.SVELTERUST_ORIGIN_FROM_PORT && !env.ORIGIN) env.ORIGIN = `http://localhost:${env.PORT}`;
++for (const m of preview.matchAll(/(?:^|\s)([A-Z_][A-Z0-9_]*)=(\S+)/g)) env[m[1]] = m[2];
++
++const child = spawn(/** @type {string} */ (process.env.SVELTERUST), ['build-rust'], { stdio: 'inherit', env });
++for (const signal of /** @type {const} */ (['SIGINT', 'SIGTERM'])) {
++	process.on(signal, () => child.kill(signal));
++}
++child.on('exit', (code) => process.exit(code ?? 0));
+diff --git a/packages/kit/test/utils.js b/packages/kit/test/utils.js
+index 5241602..6760efe 100644
+--- a/packages/kit/test/utils.js
++++ b/packages/kit/test/utils.js
+@@ -250,7 +250,8 @@ const test_browser = /** @type {keyof typeof known_devices} */ (
+ const test_browser_device = known_devices[test_browser]
+ 	? {
+ 			...known_devices[test_browser],
+-			channel: test_browser === 'chromium' ? 'chrome' : undefined
++			channel:
++				test_browser === 'chromium' && !process.env.KIT_E2E_BUNDLED_CHROMIUM ? 'chrome' : undefined
+ 		}
+ 	: undefined;
+ 
+@@ -330,7 +331,9 @@ export const config = defineConfig({
+ 	webServer: {
+ 		command: process.env.DEV
+ 			? `pnpm dev --force --port ${port} --strictPort`
+-			: `pnpm build && pnpm preview --port ${port} --strictPort`,
++			: process.env.SVELTERUST
++				? `pnpm build && PORT=${port} node ../../svelterust-serve.mjs`
++				: `pnpm build && pnpm preview --port ${port} --strictPort`,
+ 		port
+ 	},
+ 	retries: process.env.CI ? 2 : number_from_env('KIT_E2E_RETRIES', 0),

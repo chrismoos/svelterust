@@ -1,0 +1,11 @@
+const process = globalThis.process;
+export default process;
+export const env = process.env;
+export const argv = process.argv;
+export const platform = process.platform;
+export const arch = process.arch;
+export const pid = process.pid;
+export const versions = process.versions;
+export const version = process.version;
+export const cwd = () => process.cwd();
+export const hrtime = process.hrtime;

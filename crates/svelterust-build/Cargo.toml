@@ -1,0 +1,21 @@
+[package]
+name = "svelterust-build"
+description = "Build-script support for svelterust: scans src/routes and generates the route bindings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["svelte", "sveltekit", "ssr", "codegen", "build"]
+categories = ["web-programming", "development-tools::build-utils"]
+
+[dependencies]
+proc-macro2 = { workspace = true, features = ["span-locations"] }
+quote.workspace = true
+dotenvy.workspace = true
+serde_json.workspace = true
+syn.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

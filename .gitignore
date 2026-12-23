@@ -1,0 +1,9 @@
+/target
+node_modules/
+build/
+build-base/
+.svelterust/
+test-results/
+playwright-report/
+build-static/
+site/

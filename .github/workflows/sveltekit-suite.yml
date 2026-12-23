@@ -1,0 +1,53 @@
+name: SvelteKit suite
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: "1.91.0"
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  suite:
+    name: SvelteKit suite on ${{ matrix.engine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [v8, quickjs]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: svelterust
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sveltejs/kit
+          ref: 73bf98cabea2ef18e1bfef40be5229a43e79b05c # @sveltejs/kit@3.1.0
+          path: kit
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Install pnpm and the SvelteKit dependencies
+        working-directory: kit
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile --config.engine-strict=false
+          pnpm --dir packages/kit exec playwright install --with-deps chromium
+      - name: Run the suites
+        run: svelterust/tests/sveltekit-suite/run.sh kit rust
+        env:
+          SVELTERUST_ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: logs-${{ matrix.engine }}
+          path: svelterust/tests/sveltekit-suite/results

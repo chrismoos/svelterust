@@ -1,0 +1,10 @@
+[package]
+name = "svelterust-bench-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+svelterust = { workspace = true, features = ["quickjs"] }
+tokio.workspace = true

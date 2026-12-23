@@ -1,0 +1,18 @@
+{
+  "name": "svelterust-bench-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:node": "BENCH_ADAPTER=node vite build",
+    "build:rust": "BENCH_ADAPTER=rust vite build && cargo build --release"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "6.0.1",
+    "@sveltejs/kit": "3.1.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "svelte": "5.57.2",
+    "svelterust": "0.1.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
+  }
+}

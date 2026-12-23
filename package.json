@@ -1,0 +1,14 @@
+{
+  "name": "svelterust-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*",
+    "bench/kit",
+    "bench/native"
+  ],
+  "scripts": {
+    "test": "make test"
+  }
+}

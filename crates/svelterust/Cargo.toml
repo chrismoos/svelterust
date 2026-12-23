@@ -1,0 +1,60 @@
+[package]
+name = "svelterust"
+description = "SvelteKit-style routing, server-side rendering and hydration on a Rust server, shipped as one binary"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["svelte", "sveltekit", "ssr", "web", "framework"]
+categories = ["web-programming::http-server"]
+exclude = ["tests/kit.rs"]
+
+[features]
+default = ["external-fetch", "v8"]
+external-fetch = ["dep:reqwest"]
+# The JavaScript engines. With both, V8 is used unless SVELTERUST_ENGINE=quickjs. With neither, the
+# app must render only in the browser.
+v8 = ["dep:deno_core", "dep:deno_error", "dep:deno_web", "dep:deno_webidl", "dep:sha1"]
+quickjs = ["dep:rquickjs", "dep:llrt_modules"]
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+cookie.workspace = true
+deno_core = { workspace = true, optional = true }
+deno_error = { workspace = true, optional = true }
+deno_web = { workspace = true, optional = true }
+deno_webidl = { workspace = true, optional = true }
+dotenvy.workspace = true
+form_urlencoded.workspace = true
+url.workspace = true
+futures.workspace = true
+getrandom.workspace = true
+http.workspace = true
+http-body.workspace = true
+http-body-util.workspace = true
+mime_guess.workspace = true
+percent-encoding.workspace = true
+regex.workspace = true
+reqwest = { workspace = true, optional = true }
+rquickjs = { workspace = true, optional = true }
+llrt_modules = { workspace = true, optional = true }
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+sha1 = { workspace = true, optional = true }
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio-tungstenite.workspace = true

@@ -1,0 +1,4 @@
+results/
+build-node/
+target/
+.svelte-kit/

@@ -1,0 +1,125 @@
+{
+	"reasons": {
+		"platform": "Expects the platform object the suite's own test adapter returns from emulate(). Every adapter defines its own platform, and the binary's is { rust }.",
+		"cors": "Expects the Access-Control-Allow-Origin header that vite preview adds from the suite's server.cors setting. Production servers do not add it.",
+		"devtools": "Expects the not-found response SvelteKit's Vite middleware sends for the Chrome DevTools workspace request. Production servers do not have that middleware.",
+		"env": "Expects a file the suite's test adapter writes by calling builder.generateEnvModule(). The binary serves env.js from SvelteKit at runtime instead, as adapter-node does.",
+		"cdn": "Runs with paths.assets set to a CDN address. vite preview replaces it with a local /_svelte_kit_assets path and serves the client files there; a deployment, the binary included, serves them from the CDN."
+	},
+	"suites": {
+		"basics": [
+			{
+				"test": "[chromium-build] test/playwright/test.js › adapter › populates event.platform for prerendered page",
+				"reason": "platform"
+			},
+			{
+				"test": "[chromium-build] test/playwright/test.js › adapter › populates event.platform for dynamic SSR",
+				"reason": "platform"
+			},
+			{
+				"test": "[chromium-build-no-js] test/playwright/server.test.js › Static files › static files",
+				"reason": "cors"
+			},
+			{
+				"test": "[chromium-build-no-js] test/playwright/server.test.js › Static files › returns 404 for Chrome DevTools workspaces request",
+				"reason": "devtools"
+			},
+			{
+				"test": "[chromium-build-no-js] test/playwright/test.js › adapter › populates event.platform for dynamic SSR",
+				"reason": "platform"
+			},
+			{
+				"test": "[chromium-build-no-js] test/playwright/test.js › adapter › populates event.platform for prerendered page",
+				"reason": "platform"
+			}
+		],
+		"options-2-dynamic-env": [
+			{
+				"test": "[chromium-build-no-js] test/env.test.js › $app/env › loads dynamic public environment variables in the service worker",
+				"reason": "env"
+			}
+		],
+		"options-assets": [
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › serves a useful 404 when visiting unprefixed path",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › serves /",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › paths available on server side",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › loads javascript",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › loads CSS",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › server load fetch without base path does not invoke the server",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › sets params correctly",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › base path › server load fetch to root does not invoke the server",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › assets path › serves static assets with correct prefix",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › base path › serves a useful 404 when visiting unprefixed path",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › base path › paths available on server side",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › base path › server load fetch without base path does not invoke the server",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › base path › server load fetch to root does not invoke the server",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › assets path › serves static assets with correct prefix",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › inlineStyleThreshold › loads assets",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › inlineStyleThreshold › loads assets located in static directory",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build-no-js] test/paths.test.js › inlineStyleThreshold › loads assets with URL encoded characters",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › inlineStyleThreshold › inlines CSS",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › inlineStyleThreshold › includes components dynamically imported in universal load",
+				"reason": "cdn"
+			},
+			{
+				"test": "[chromium-build] test/paths.test.js › inlineStyleThreshold › includes conditionally rendered component styles",
+				"reason": "cdn"
+			}
+		]
+	}
+}
